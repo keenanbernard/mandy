@@ -146,6 +146,15 @@ const POEMS = [
   },
 ]
 
+const BIRTHDAY_PHOTOS = [
+  '78A19495-6A6C-42E4-99A2-46AC71E3117D_1_105_c.jpeg',
+  '207A8CF5-20D6-42DB-BE03-4190B43172AB_1_105_c.jpeg',
+  '8774F154-51B0-4202-BC71-FC0EE35FDCFE_1_105_c.jpeg',
+  '3FB83C2E-7F91-4495-A560-BCB480723911_1_105_c.jpeg',
+  '23553A6B-54D0-4817-AA53-82B8A7F8EBD0_1_105_c.jpeg',
+  '9356CE9E-A9C5-4C41-A919-5C3F0F35D00B_1_105_c.jpeg',
+].map(f => `/gallery/birthday/${f}`)
+
 const bodyStyle = {
   fontFamily: "'Fraunces', serif",
   fontWeight: 300,
@@ -175,6 +184,8 @@ export default function App() {
   const [fromCollection, setFromCollection] = useState(false)
   const [copied, setCopied] = useState(null)
   const [showBirthdayPopup, setShowBirthdayPopup] = useState(false)
+  const [lightbox, setLightbox] = useState(null)
+  const [tab, setTab] = useState('poems')
 
   function submit() {
     if ((code || '').trim().toLowerCase() === 'babygirl') {
@@ -303,7 +314,7 @@ export default function App() {
         {/* ── index ── */}
         {screen === 'index' && (
           <div style={{ width: '100%', maxWidth: '680px', animation: 'rise 0.9s ease both' }}>
-            <div style={{ marginBottom: '4rem' }}>
+            <div style={{ marginBottom: '3rem' }}>
               <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 600, letterSpacing: '0.32em', textTransform: 'uppercase', color: '#58585f', marginBottom: '1rem' }}>
                 for you
               </div>
@@ -311,25 +322,46 @@ export default function App() {
                 Mandy
               </div>
             </div>
-            <div style={{ borderTop: '1px solid #212125' }}>
-              {POEMS.map((p, i) => (
-                <div key={p.num} className="poem-row" onClick={() => openPoem(i)}>
-                  <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '13px', color: '#6d6d75', minWidth: '2rem', letterSpacing: '0.06em', flexShrink: 0 }}>
-                    {p.num}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontFamily: "'Fraunces', serif", fontStyle: 'italic', fontWeight: 300, fontSize: '21px', color: '#dcdad3', lineHeight: 1.4 }}>
-                      {p.teaser}
-                    </div>
-                  </div>
-                  {p.shortDate && (
-                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500, color: '#58585f', letterSpacing: '0.1em', flexShrink: 0, whiteSpace: 'nowrap' }}>
-                      {p.shortDate}
-                    </div>
-                  )}
-                </div>
-              ))}
+
+            <div className="index-tabs">
+              <button className={`index-tab${tab === 'poems' ? ' index-tab--active' : ''}`} onClick={() => setTab('poems')}>Poems</button>
+              <button className={`index-tab${tab === 'gallery' ? ' index-tab--active' : ''}`} onClick={() => setTab('gallery')}>Gallery</button>
             </div>
+
+            {tab === 'poems' && (
+              <div style={{ borderTop: '1px solid #212125' }}>
+                {POEMS.map((p, i) => (
+                  <div key={p.num} className="poem-row" onClick={() => openPoem(i)}>
+                    <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '13px', color: '#6d6d75', minWidth: '2rem', letterSpacing: '0.06em', flexShrink: 0 }}>
+                      {p.num}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontFamily: "'Fraunces', serif", fontStyle: 'italic', fontWeight: 300, fontSize: '21px', color: '#dcdad3', lineHeight: 1.4 }}>
+                        {p.teaser}
+                      </div>
+                    </div>
+                    {p.shortDate && (
+                      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500, color: '#58585f', letterSpacing: '0.1em', flexShrink: 0, whiteSpace: 'nowrap' }}>
+                        {p.shortDate}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {tab === 'gallery' && (
+              <div style={{ paddingTop: '0.5rem' }}>
+                <div className="gallery-grid">
+                  {BIRTHDAY_PHOTOS.map((src, i) => (
+                    <div key={src} className="gallery-thumb" onClick={() => setLightbox(i)}>
+                      <img src={src} alt="" loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div style={{ marginTop: '3rem', fontFamily: "'Inter', sans-serif", fontSize: '12px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#45454b' }}>
               always — yours
             </div>
@@ -392,7 +424,33 @@ export default function App() {
           </div>
         )}
 
+
       </div>
+
+      {/* ── lightbox ── */}
+      {lightbox !== null && (
+        <div className="lightbox" onClick={() => setLightbox(null)}>
+          <button className="lightbox-close" onClick={() => setLightbox(null)}>×</button>
+          <button
+            className="lightbox-nav lightbox-nav-prev"
+            disabled={lightbox === 0}
+            onClick={e => { e.stopPropagation(); setLightbox(l => l - 1) }}
+          >←</button>
+          <img
+            key={String(lightbox)}
+            className="lightbox-img"
+            src={BIRTHDAY_PHOTOS[lightbox]}
+            alt=""
+            onClick={e => e.stopPropagation()}
+          />
+          <button
+            className="lightbox-nav lightbox-nav-next"
+            disabled={lightbox === BIRTHDAY_PHOTOS.length - 1}
+            onClick={e => { e.stopPropagation(); setLightbox(l => l + 1) }}
+          >→</button>
+          <div className="lightbox-counter">{lightbox + 1} / {BIRTHDAY_PHOTOS.length}</div>
+        </div>
+      )}
     </div>
   )
 }
