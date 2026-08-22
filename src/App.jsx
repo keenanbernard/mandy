@@ -148,11 +148,14 @@ const POEMS = [
 
 const BIRTHDAY_PHOTOS = [
   '78A19495-6A6C-42E4-99A2-46AC71E3117D_1_105_c.jpeg',
-  '207A8CF5-20D6-42DB-BE03-4190B43172AB_1_105_c.jpeg',
-  '8774F154-51B0-4202-BC71-FC0EE35FDCFE_1_105_c.jpeg',
-  '3FB83C2E-7F91-4495-A560-BCB480723911_1_105_c.jpeg',
-  '23553A6B-54D0-4817-AA53-82B8A7F8EBD0_1_105_c.jpeg',
   '9356CE9E-A9C5-4C41-A919-5C3F0F35D00B_1_105_c.jpeg',
+  '207A8CF5-20D6-42DB-BE03-4190B43172AB_1_105_c.jpeg',
+  'D1B2F719-120A-469D-BBED-9DD28F33768C_1_105_c.jpeg',
+  '8774F154-51B0-4202-BC71-FC0EE35FDCFE_1_105_c.jpeg',
+  '059EB8BB-8106-4C4D-9807-0518017E5395_1_105_c.jpeg',
+  '3FB83C2E-7F91-4495-A560-BCB480723911_1_105_c.jpeg',
+  '6BA57E14-9448-47FA-ABF8-A31535E972D2_1_105_c.jpeg',
+  '23553A6B-54D0-4817-AA53-82B8A7F8EBD0_1_105_c.jpeg',
 ].map(f => `/gallery/birthday/${f}`)
 
 const bodyStyle = {
@@ -351,13 +354,19 @@ export default function App() {
             )}
 
             {tab === 'gallery' && (
-              <div style={{ paddingTop: '0.5rem' }}>
-                <div className="gallery-grid">
-                  {BIRTHDAY_PHOTOS.map((src, i) => (
-                    <div key={src} className="gallery-thumb" onClick={() => setLightbox(i)}>
-                      <img src={src} alt="" loading="lazy" />
+              <div style={{ borderTop: '1px solid #212125' }}>
+                <div className="poem-row" onClick={() => setScreen('gallery')}>
+                  <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '13px', color: '#6d6d75', minWidth: '2rem', letterSpacing: '0.06em', flexShrink: 0 }}>
+                    ◆
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontFamily: "'Fraunces', serif", fontStyle: 'italic', fontWeight: 300, fontSize: '21px', color: '#dcdad3', lineHeight: 1.4 }}>
+                      Birthday — a moment in photos
                     </div>
-                  ))}
+                  </div>
+                  <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500, color: '#58585f', letterSpacing: '0.1em', flexShrink: 0, whiteSpace: 'nowrap' }}>
+                    JUL 22
+                  </div>
                 </div>
               </div>
             )}
@@ -424,6 +433,30 @@ export default function App() {
           </div>
         )}
 
+
+        {/* ── gallery ── */}
+        {screen === 'gallery' && (
+          <div style={{ width: '100%', maxWidth: '680px', animation: 'rise 0.9s ease both' }}>
+            <div className="back-link" onClick={() => { setScreen('index'); setTab('gallery') }}>
+              ← gallery
+            </div>
+            <div style={{ marginBottom: '2.5rem' }}>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 600, letterSpacing: '0.32em', textTransform: 'uppercase', color: '#58585f', marginBottom: '0.75rem' }}>
+                jul 22 — birthday
+              </div>
+              <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 300, fontSize: 'clamp(28px, 5vw, 40px)', color: '#f2f1ee', letterSpacing: '-0.01em' }}>
+                A moment in photos
+              </div>
+            </div>
+            <div className="gallery-grid">
+              {BIRTHDAY_PHOTOS.map((src, i) => (
+                <div key={src} className="gallery-thumb" onClick={() => setLightbox(i)}>
+                  <img src={src} alt="" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
       </div>
 
