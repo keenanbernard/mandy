@@ -49,8 +49,8 @@ const POEMS = [
   {
     num: 'I',
     teaser: 'Why must one only sip from the oasis…',
-    date: '© Mar 17',
-    shortDate: 'MAR 17',
+    date: '© Mar 4',
+    shortDate: 'MAR 4',
     stanzas: [
       ['Why must one only sip from the oasis,', 'forever thirsting', 'for another indulgence?'],
       ['The world is as cold', 'as it is bountiful.'],
@@ -71,8 +71,8 @@ const POEMS = [
   {
     num: 'II',
     teaser: 'She hates me, yet I crave her.',
-    date: '© Mar 17',
-    shortDate: 'MAR 17',
+    date: '© Mar 9',
+    shortDate: 'MAR 9',
     stanzas: [
       ['She hates me', 'yet I crave her.'],
       ['The more one yearns,', 'the more one loves,', 'the more one must acknowledge', 'a place of loathe', 'and disdain.'],
@@ -87,8 +87,8 @@ const POEMS = [
   {
     num: 'III',
     teaser: "It's been years since I've been guided to the oasis…",
-    date: '',
-    shortDate: '',
+    date: '© Mar 17',
+    shortDate: 'MAR 17',
     stanzas: [
       ["It's—", "It's been—", "It's been years since I've been guided", 'to the oasis.'],
       ['To have a drink', 'is like a double-edged sword.'],
@@ -142,6 +142,23 @@ const POEMS = [
       ['It awakens.'],
       ['And I once whole, now open —', 'split by something that asked', 'nothing of me but everything.'],
       ['My heart, tender as ever, mending.'],
+    ],
+  },
+  {
+    num: '1',
+    title: 'Us',
+    teaser: 'Dinner for two turns into dessert for one.',
+    date: '© Sep 15',
+    shortDate: 'SEP 15',
+    stanzas: [
+      ['Dinner for two', 'turns into dessert for one.'],
+      ['Her dress slides up,', 'his patience comes undone.'],
+      ['She wraps her legs around his waist,', 'embracing every movement under the moon.'],
+      ['A slow build, a rising heat,', 'lost in him too soon.'],
+      ["He found his rhythm in the way she'd sigh,", 'the two of them lost in a single, breathless grip.'],
+      ['A forward thrust and a rolling hip,', 'lastly rubbing his essence all over her lips.'],
+      ['Her favorite race was the one with no finish line;', 'just his love and the slow build of losing her mind.'],
+      ['Bonded in a heat neither could deny.'],
     ],
   },
 ]
@@ -361,7 +378,7 @@ export default function App() {
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontFamily: "'Fraunces', serif", fontStyle: 'italic', fontWeight: 300, fontSize: '21px', color: '#dcdad3', lineHeight: 1.4 }}>
-                      Birthday — a moment in photos
+                      20th Birthday... a moment in photos
                     </div>
                   </div>
                   <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500, color: '#58585f', letterSpacing: '0.1em', flexShrink: 0, whiteSpace: 'nowrap' }}>
@@ -389,7 +406,7 @@ export default function App() {
             <div style={{ animation: 'rise 0.9s ease both' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', marginBottom: '3rem' }}>
                 <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 300, fontSize: 'clamp(40px, 7vw, 60px)', color: '#f2f1ee', letterSpacing: '-0.01em' }}>
-                  Mandy
+                  {poem.title || 'Mandy'}
                 </div>
                 <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '14px', color: '#58585f', letterSpacing: '0.08em' }}>
                   {poem.num}
