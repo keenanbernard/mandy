@@ -145,6 +145,24 @@ const POEMS = [
     ],
   },
   {
+    num: 'VI',
+    teaser: 'I knew I adored you when every place I wandered, I wished you were there.',
+    date: '© Dec 1',
+    shortDate: 'DEC 1',
+    visibleFrom: { month: 12, day: 5 },
+    stanzas: [
+      ['I knew I adored you', 'when every place I wandered,', 'I wished you were there.'],
+      ['I wish to cherish your smile,', 'those eyes,', 'and the heart behind them,', 'for all the days I\'m granted.'],
+      ['I await the moment', 'when I may once again find myself', 'within your embrace.'],
+      ['A noble exchange of affection,', 'a courteous seal upon your lips,', 'and perhaps a thousand more', 'for good measure.'],
+      ['For my heart, it seems,', 'has developed a rather unfortunate habit:'],
+      ['It always asks for more of you.'],
+      ['Because "You\'re once, twice, three times a lady"', 'And you\'re all the lady I\'ll ever need.'],
+      ['Happy Anniversary, Babygirl.'],
+      ['I love you. ❤️'],
+    ],
+  },
+  {
     num: '1',
     title: 'Us',
     teaser: 'Dinner for two turns into dessert for one.',
@@ -162,6 +180,15 @@ const POEMS = [
     ],
   },
 ]
+
+function isPoemVisible(poem) {
+  if (!poem.visibleFrom) return true
+  const now = new Date()
+  return now.getMonth() + 1 > poem.visibleFrom.month ||
+    (now.getMonth() + 1 === poem.visibleFrom.month && now.getDate() >= poem.visibleFrom.day)
+}
+
+const VISIBLE_POEMS = POEMS.filter(isPoemVisible)
 
 const BIRTHDAY_PHOTOS = [
   '78A19495-6A6C-42E4-99A2-46AC71E3117D_1_105_c.jpeg',
@@ -189,7 +216,7 @@ function getSharedPoem() {
   const p = params.get('p')
   if (p !== null) {
     const idx = parseInt(p, 10)
-    if (!isNaN(idx) && idx >= 0 && idx < POEMS.length) return idx
+    if (!isNaN(idx) && idx >= 0 && idx < VISIBLE_POEMS.length) return idx
   }
   return null
 }
@@ -234,7 +261,7 @@ export default function App() {
   }
 
   function copyText() {
-    const poem = POEMS[current]
+    const poem = VISIBLE_POEMS[current]
     const body = poem.stanzas.map(s => s.join('\n')).join('\n\n')
     const full = poem.date ? `${body}\n\n— ${poem.date}` : body
     navigator.clipboard.writeText(full).then(() => {
@@ -243,7 +270,7 @@ export default function App() {
     })
   }
 
-  const poem = POEMS[current] || POEMS[0]
+  const poem = VISIBLE_POEMS[current] || VISIBLE_POEMS[0]
 
   return (
     <div style={{ minHeight: '100vh', position: 'relative', background: '#0b0b0d', overflow: 'hidden', fontFamily: "'Inter', sans-serif", color: '#f2f1ee' }}>
@@ -256,12 +283,12 @@ export default function App() {
       {/* ── birthday popup ── */}
       {showBirthdayPopup && (
         <div
-          style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', background: 'rgba(11,11,13,0.85)', backdropFilter: 'blur(6px)', animation: 'fadein 0.5s ease both' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', background: 'rgba(11,11,13,0.85)', backdropFilter: 'blur(6px)', animation: 'fadein 0.4s ease-out both' }}
           onClick={() => setShowBirthdayPopup(false)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            style={{ position: 'relative', width: '100%', maxWidth: '520px', maxHeight: '85vh', overflowY: 'auto', background: '#111115', border: '1px solid #2a2820', borderRadius: '6px', padding: 'clamp(2rem, 5vw, 3rem)', animation: 'rise 0.6s ease both' }}
+            style={{ position: 'relative', width: '100%', maxWidth: '520px', maxHeight: '85vh', overflowY: 'auto', background: '#111115', border: '1px solid #2a2820', borderRadius: '6px', padding: 'clamp(2rem, 5vw, 3rem)', animation: 'rise-popover 0.5s ease-out both' }}
           >
             <button
               onClick={() => setShowBirthdayPopup(false)}
@@ -302,7 +329,7 @@ export default function App() {
 
         {/* ── entry ── */}
         {screen === 'entry' && (
-          <div style={{ maxWidth: '420px', width: '100%', textAlign: 'left', animation: 'fadein 1.2s ease both' }}>
+          <div style={{ maxWidth: '420px', width: '100%', textAlign: 'left', animation: 'fadein 1.2s ease-out both' }}>
             <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 600, letterSpacing: '0.32em', textTransform: 'uppercase', color: '#58585f', marginBottom: '2rem' }}>
               private collection
             </div>
@@ -333,7 +360,7 @@ export default function App() {
 
         {/* ── index ── */}
         {screen === 'index' && (
-          <div style={{ width: '100%', maxWidth: '680px', animation: 'rise 0.9s ease both' }}>
+          <div style={{ width: '100%', maxWidth: '680px', animation: 'rise 0.9s ease-out both' }}>
             <div style={{ marginBottom: '3rem' }}>
               <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 600, letterSpacing: '0.32em', textTransform: 'uppercase', color: '#58585f', marginBottom: '1rem' }}>
                 for you
@@ -350,8 +377,8 @@ export default function App() {
 
             {tab === 'poems' && (
               <div style={{ borderTop: '1px solid #212125' }}>
-                {POEMS.map((p, i) => (
-                  <div key={p.num} className="poem-row" onClick={() => openPoem(i)}>
+                {VISIBLE_POEMS.map((p, i) => (
+                  <div key={p.num} className="poem-row" onClick={() => openPoem(i)} style={{ animation: 'fadein 0.4s ease-out both', animationDelay: `${80 + i * 30}ms` }}>
                     <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '13px', color: '#6d6d75', minWidth: '2rem', letterSpacing: '0.06em', flexShrink: 0 }}>
                       {p.num}
                     </div>
@@ -403,7 +430,7 @@ export default function App() {
               </div>
             )}
 
-            <div style={{ animation: 'rise 0.9s ease both' }}>
+            <div style={{ animation: 'rise 0.9s ease-out both' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', marginBottom: '3rem' }}>
                 <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 300, fontSize: 'clamp(40px, 7vw, 60px)', color: '#f2f1ee', letterSpacing: '-0.01em' }}>
                   {poem.title || 'Mandy'}
@@ -415,7 +442,7 @@ export default function App() {
 
               <div style={bodyStyle}>
                 {poem.stanzas.map((stanza, si) => (
-                  <div key={si} style={{ marginBottom: '1.7em' }}>
+                  <div key={si} style={{ marginBottom: '1.7em', animation: 'fadein 0.5s ease-out both', animationDelay: `${si * 25}ms` }}>
                     {stanza.map((line, li) => (
                       <div key={li} style={{ lineHeight: 1.55 }}>{line}</div>
                     ))}
@@ -430,11 +457,11 @@ export default function App() {
               )}
 
               <div className="poem-actions">
-                <button className="poem-action-btn" onClick={copyText}>
+                <button className={`poem-action-btn${copied === 'text' ? ' poem-action-btn--pulse' : ''}`} onClick={copyText}>
                   {copied === 'text' ? 'copied' : 'copy'}
                 </button>
                 <span className="poem-actions-sep">·</span>
-                <button className="poem-action-btn" onClick={shareLink}>
+                <button className={`poem-action-btn${copied === 'link' ? ' poem-action-btn--pulse' : ''}`} onClick={shareLink}>
                   {copied === 'link' ? 'link copied' : 'share'}
                 </button>
               </div>
@@ -442,8 +469,8 @@ export default function App() {
               {fromCollection && (
                 <div className="poem-nav">
                   <button className="poem-nav-btn" disabled={current === 0} onClick={() => setCurrent(c => c - 1)}>←</button>
-                  <span className="poem-nav-count">{current + 1} / {POEMS.length}</span>
-                  <button className="poem-nav-btn" disabled={current === POEMS.length - 1} onClick={() => setCurrent(c => c + 1)}>→</button>
+                  <span className="poem-nav-count">{current + 1} / {VISIBLE_POEMS.length}</span>
+                  <button className="poem-nav-btn" disabled={current === VISIBLE_POEMS.length - 1} onClick={() => setCurrent(c => c + 1)}>→</button>
                 </div>
               )}
             </div>
@@ -453,7 +480,7 @@ export default function App() {
 
         {/* ── gallery ── */}
         {screen === 'gallery' && (
-          <div style={{ width: '100%', maxWidth: '680px', animation: 'rise 0.9s ease both' }}>
+          <div style={{ width: '100%', maxWidth: '680px', animation: 'rise 0.9s ease-out both' }}>
             <div className="back-link" onClick={() => { setScreen('index'); setTab('gallery') }}>
               ← gallery
             </div>
@@ -472,6 +499,33 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            {(() => {
+              const usPoem = VISIBLE_POEMS.find(p => p.num === '1')
+              if (!usPoem) return null
+              return (
+                <div style={{ marginTop: '4rem', borderTop: '1px solid #212125', paddingTop: '3.5rem' }}>
+                  <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 600, letterSpacing: '0.32em', textTransform: 'uppercase', color: '#58585f', marginBottom: '0.75rem' }}>
+                    sep 15
+                  </div>
+                  <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 300, fontSize: 'clamp(28px, 5vw, 40px)', color: '#f2f1ee', letterSpacing: '-0.01em', marginBottom: '3rem' }}>
+                    Us
+                  </div>
+                  <div style={bodyStyle}>
+                    {usPoem.stanzas.map((stanza, si) => (
+                      <div key={si} style={{ marginBottom: '1.7em', animation: 'fadein 0.5s ease-out both', animationDelay: `${si * 25}ms` }}>
+                        {stanza.map((line, li) => (
+                          <div key={li} style={{ lineHeight: 1.55 }}>{line}</div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ marginTop: '2.5rem', fontFamily: "'Inter', sans-serif", fontSize: '12px', fontWeight: 500, color: '#58585f', letterSpacing: '0.08em' }}>
+                    {usPoem.date}
+                  </div>
+                </div>
+              )
+            })()}
           </div>
         )}
 

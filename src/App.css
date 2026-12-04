@@ -1,25 +1,40 @@
+/* ── Keyframes ─────────────────────────────────────────────────────── */
+
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
 }
 @keyframes fadein {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to   { opacity: 1; }
 }
 @keyframes shake {
-  10%, 90% { transform: translateX(-1px); }
-  20%, 80% { transform: translateX(2px); }
-  30%, 50%, 70% { transform: translateX(-3px); }
-  40%, 60% { transform: translateX(3px); }
+  10%, 90%       { transform: translateX(-1px); }
+  20%, 80%       { transform: translateX(2px);  }
+  30%, 50%, 70%  { transform: translateX(-3px); }
+  40%, 60%       { transform: translateX(3px);  }
+}
+/* #10 — popovers start at 0.95 scale */
+@keyframes rise-popover {
+  from { opacity: 0; transform: scale(0.95) translateY(6px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);   }
+}
+/* #8 — pulse to confirm success */
+@keyframes pulse-confirm {
+  0%   { opacity: 1;   }
+  35%  { opacity: 0.4; }
+  100% { opacity: 1;   }
 }
 
-/* Entry screen */
+/* ── Entry ──────────────────────────────────────────────────────────── */
+
 .entry-input-row {
   display: flex;
   align-items: center;
   border-bottom: 1px solid #2c2c31;
   padding-bottom: 0.9rem;
-  transition: border-color 0.3s ease;
+  /* #9 — ease-in-out for moves */
+  transition: border-color 200ms ease-in-out;
 }
 .entry-input-row:focus-within { border-bottom-color: #6d6d75; }
 
@@ -42,12 +57,21 @@
   font-size: 20px;
   line-height: 1;
   padding-left: 1rem;
-  transition: color 0.3s ease, transform 0.3s ease;
+  /* #15 — exit 20% shorter than entrance */
+  transition: color 200ms ease-out, transform 200ms ease-out;
   user-select: none;
 }
-.entry-arrow:hover { color: #f2f1ee; transform: translateX(3px); }
+.entry-arrow:hover {
+  color: #f2f1ee;
+  transform: translateX(3px);
+  /* enter is longer */
+  transition: color 250ms ease-out, transform 250ms ease-out;
+}
+/* #4 — scale to 0.97 on press; #14 — no tween while held */
+.entry-arrow:active { transform: scale(0.97); transition: transform 60ms ease-out; }
 
-/* Index screen */
+/* ── Index rows ─────────────────────────────────────────────────────── */
+
 .poem-row {
   display: flex;
   align-items: baseline;
@@ -55,14 +79,23 @@
   padding: 1.7rem 0.2rem;
   border-bottom: 1px solid #212125;
   cursor: pointer;
-  transition: background 0.3s ease, padding-left 0.3s ease;
+  /* #15 — exit 20% shorter; #9 — ease-in-out for moves */
+  transition: background 240ms ease-in-out, padding-left 240ms ease-in-out;
 }
 .poem-row:hover {
   background: rgba(255, 255, 255, 0.02);
   padding-left: 0.9rem;
+  /* enter is longer */
+  transition: background 300ms ease-in-out, padding-left 300ms ease-in-out;
+}
+/* #4 — scale on press; #14 — no tween while held */
+.poem-row:active {
+  transform: scale(0.97);
+  transition: transform 60ms ease-out;
 }
 
-/* Poem screen */
+/* ── Poem screen ────────────────────────────────────────────────────── */
+
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -75,12 +108,14 @@
   text-transform: uppercase;
   color: #6d6d75;
   margin-bottom: 3.5rem;
-  transition: color 0.3s ease;
+  transition: color 200ms ease-out;
   user-select: none;
 }
-.back-link:hover { color: #f2f1ee; }
+.back-link:hover  { color: #f2f1ee; transition: color 250ms ease-out; }
+.back-link:active { opacity: 0.6;   transition: opacity 60ms ease-out; }
 
-/* Share / copy actions */
+/* ── Share / copy ───────────────────────────────────────────────────── */
+
 .poem-actions {
   display: flex;
   align-items: center;
@@ -99,10 +134,14 @@
   text-transform: uppercase;
   color: #6d6d75;
   padding: 0;
-  transition: color 0.3s ease;
+  /* #2 — 150-250ms; #15 — exit shorter */
+  transition: color 150ms ease-out;
   user-select: none;
 }
-.poem-action-btn:hover { color: #f2f1ee; }
+.poem-action-btn:hover  { color: #f2f1ee; transition: color 200ms ease-out; }
+.poem-action-btn:active { opacity: 0.5;   transition: opacity 60ms ease-out; }
+/* #8 — pulse to confirm */
+.poem-action-btn--pulse { animation: pulse-confirm 350ms ease-out; }
 
 .poem-actions-sep {
   color: #2c2c31;
@@ -110,7 +149,8 @@
   line-height: 1;
 }
 
-/* Prev / next nav */
+/* ── Prev / next nav ────────────────────────────────────────────────── */
+
 .poem-nav {
   display: flex;
   align-items: center;
@@ -126,11 +166,12 @@
   font-size: 18px;
   color: #45454b;
   padding: 0 0.2rem;
-  transition: color 0.3s ease;
+  transition: color 150ms ease-out;
   user-select: none;
   line-height: 1;
 }
-.poem-nav-btn:hover:not(:disabled) { color: #f2f1ee; }
+.poem-nav-btn:hover:not(:disabled)  { color: #f2f1ee; transition: color 200ms ease-out; }
+.poem-nav-btn:active:not(:disabled) { transform: scale(0.97); transition: transform 60ms ease-out; }
 .poem-nav-btn:disabled { opacity: 0.2; cursor: default; }
 
 .poem-nav-count {
@@ -141,7 +182,8 @@
   color: #45454b;
 }
 
-/* Index tabs */
+/* ── Tabs ───────────────────────────────────────────────────────────── */
+
 .index-tabs {
   display: flex;
   gap: 0;
@@ -163,16 +205,16 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #45454b;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  /* #15 — exit shorter */
+  transition: color 150ms ease-out, border-color 150ms ease-out;
   user-select: none;
 }
-.index-tab:hover { color: #9a9aa3; }
-.index-tab--active {
-  color: #f2f1ee;
-  border-bottom-color: #f2f1ee;
-}
+.index-tab:hover  { color: #9a9aa3; transition: color 200ms ease-out; }
+.index-tab:active { opacity: 0.6;   transition: opacity 60ms ease-out; }
+.index-tab--active { color: #f2f1ee; border-bottom-color: #f2f1ee; }
 
-/* Gallery screen */
+/* ── Gallery ────────────────────────────────────────────────────────── */
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -193,15 +235,20 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease, opacity 0.3s ease;
+  /* #15 — exit shorter */
+  transition: transform 240ms ease-out, opacity 200ms ease-out;
   opacity: 0.88;
 }
 .gallery-thumb:hover img {
   transform: scale(1.04);
   opacity: 1;
+  transition: transform 300ms ease-out, opacity 240ms ease-out;
 }
+/* #4 — scale on press; #14 — no tween while held */
+.gallery-thumb:active img { transform: scale(0.97); transition: transform 60ms ease-out; }
 
-/* Lightbox */
+/* ── Lightbox ───────────────────────────────────────────────────────── */
+
 .lightbox {
   position: fixed;
   inset: 0;
@@ -210,14 +257,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: fadein 0.25s ease both;
+  /* #1 — ease-out for entrances; #15 — 200ms (exit would be ~160ms but CSS can't do asymmetric on animation) */
+  animation: fadein 200ms ease-out both;
 }
 .lightbox-img {
   max-width: min(90vw, 860px);
   max-height: 85vh;
   object-fit: contain;
   border-radius: 2px;
-  animation: rise 0.3s ease both;
+  animation: rise 240ms ease-out both;
   display: block;
 }
 .lightbox-close {
@@ -231,9 +279,11 @@
   cursor: pointer;
   line-height: 1;
   padding: 4px 8px;
-  transition: color 0.2s ease;
+  transition: color 150ms ease-out;
 }
-.lightbox-close:hover { color: #f2f1ee; }
+.lightbox-close:hover  { color: #f2f1ee; transition: color 200ms ease-out; }
+.lightbox-close:active { transform: scale(0.97); transition: transform 60ms ease-out; }
+
 .lightbox-nav {
   position: absolute;
   top: 50%;
@@ -244,13 +294,15 @@
   font-size: 28px;
   cursor: pointer;
   padding: 0.5rem 1rem;
-  transition: color 0.2s ease;
+  transition: color 150ms ease-out;
   user-select: none;
 }
-.lightbox-nav:hover { color: #f2f1ee; }
-.lightbox-nav:disabled { opacity: 0.15; cursor: default; }
-.lightbox-nav-prev { left: 1rem; }
-.lightbox-nav-next { right: 1rem; }
+.lightbox-nav:hover         { color: #f2f1ee; transition: color 200ms ease-out; }
+.lightbox-nav:active        { transform: translateY(-50%) scale(0.97); transition: transform 60ms ease-out; }
+.lightbox-nav:disabled      { opacity: 0.15; cursor: default; }
+.lightbox-nav-prev          { left: 1rem;  }
+.lightbox-nav-next          { right: 1rem; }
+
 .lightbox-counter {
   position: absolute;
   bottom: 1.5rem;
