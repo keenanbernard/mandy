@@ -149,7 +149,7 @@ const POEMS = [
     teaser: 'I knew I adored you when every place I wandered, I wished you were there.',
     date: '© Dec 1',
     shortDate: 'DEC 1',
-    visibleFrom: { month: 12, day: 5 },
+    visibleFrom: { month: 12, day: 3 },
     stanzas: [
       ['I knew I adored you', 'when every place I wandered,', 'I wished you were there.'],
       ['I wish to cherish your smile,', 'those eyes,', 'and the heart behind them,', 'for all the days I\'m granted.'],
